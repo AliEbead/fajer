@@ -1,4 +1,7 @@
-const LOGIN_PAGE_URL = "/index.html";
+const BASE_PATH = window.location.hostname.endsWith("github.io")
+  ? "/" + (window.location.pathname.split("/").filter(Boolean)[0] || "")
+  : "";
+const LOGIN_PAGE_URL = `${BASE_PATH}/index.html`;
 const THEME_STORAGE_KEY = "fajr_theme_v1";
 
 function getCurrentUser() {
