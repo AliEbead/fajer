@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- main css  -->
+    <link rel="stylesheet" href="css/main.css" />
+    <!-- logIn css  -->
+    <link rel="stylesheet" href="css/logIn.css" />
+    <!-- global css -->
+    <link rel="stylesheet" href="css/global.css" />
+    <!-- all.min css  -->
+    <link rel="stylesheet" href="css/all.min.css" />
+    <!-- normalize css  -->
+    <link rel="stylesheet" href="css/normalize.css" />
+    <!-- fonts  -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- icon -->
+    <link rel="icon" href="image/fag.png" />
+    <title>فَجر</title>
+  </head>
+  <body>
+    <main class="auth-wrapper">
+      <div class="auth-container">
+        <div class="top-bar">
+          <div class="top-bar-text">
+            <span class="brand">فجر</span>
+            <small>نُولَد من جديد</small>
+          </div>
+          <button type="button" id="toggleBtn" class="switch-btn">
+            إنشاء حساب جديد
+          </button>
+        </div>
+
+        <form id="authForm" class="card" method="post" novalidate>
+          <h1 id="formTitle">تسجيل الدخول</h1>
+          <p id="formSubtitle" class="subtitle">
+            أدخل اسم المستخدم وكلمة المرور.
+          </p>
+
+          <div class="field">
+            <label for="username">اسم المستخدم</label>
+            <input
+              type="text"
+              id="username"
+              placeholder="مثال: ali_sobhi"
+              autocomplete="username"
+              required
+            />
+            <small class="hint"
+              >بدون مسافات (حروف إنجليزية وأرقام و _ فقط، من 3 إلى 20
+              حرفًا)</small
+            >
+          </div>
+
+          <div class="field">
+            <label for="password">كلمة المرور</label>
+            <input
+              type="password"
+              id="password"
+              placeholder="••••••••"
+              autocomplete="current-password"
+              required
+            />
+            <small class="hint"
+              >بدون مسافات (6 أحرف على الأقل عند إنشاء حساب جديد)</small
+            >
+          </div>
+
+          <button type="submit" id="submitBtn" class="submit-btn">دخول</button>
+          <p id="message" class="msg" role="alert"></p>
+        </form>
+      </div>
+    </main>
+
+    <script src="js/storage.js"></script>
+    <script src="js/logIn.js"></script>
+  </body>
+</html>
