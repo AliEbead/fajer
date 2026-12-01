@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- habits css  -->
+    <link rel="stylesheet" href="/css/habits.css" />
+    <!-- main css  -->
+    <link rel="stylesheet" href="/css/main.css" />
+    <!-- global css -->
+    <link rel="stylesheet" href="/css/global.css" />
+    <!-- footer css -->
+    <link rel="stylesheet" href="/css/footer.css" />
+    <!-- all.min css  -->
+    <link rel="stylesheet" href="/css/all.min.css" />
+    <!-- normalize css  -->
+    <link rel="stylesheet" href="/css/normalize.css" />
+    <!-- fonts  -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- icon -->
+    <link rel="icon" href="/image/fag.png" />
+    <title>فَجر</title>
+  </head>
+  <body>
+    <header class="section" id="home">
+      <div class="container">
+        <h1 class="logo">فَجر</h1>
+        <div class="nav">
+          <ul>
+            <li><a href="home.html" class="nav-link">الرئيسية</a></li>
+            <li><a href="#home" class="nav-link active">العادات اليومية</a></li>
+            <li><a href="diary.html" class="nav-link">دفتر اليوميات</a></li>
+          </ul>
+        </div>
+      </div>
+    </header>
+
+    <main class="habits-page">
+      <div class="container">
+        <!-- بانر حالة اليوم بعد الضغط على "تم" -->
+        <div id="day-locked-banner" class="locked-banner hidden">
+          <div class="locked-info">
+            <span class="locked-badge">تم المهمة ✓</span>
+            <p>
+              تم اعتماد إنجاز اليوم بنجاح، والتعديل مقفول حتى الساعة 12:00
+              صباحاً في اليوم التالي.
+            </p>
+          </div>
+          <span id="final-day-score" class="final-score-pill"></span>
+        </div>
+
+        <!-- لوحة النقاط والتقدم اليومي -->
+        <section class="score-board">
+          <div class="score-header">
+            <div class="score-title">
+              <h1>إنجاز اليوم</h1>
+              <span id="today-date" class="date-badge"></span>
+            </div>
+            <div class="score-numbers">
+              <span id="current-score">0</span>
+              <span class="divider">/</span>
+              <span id="total-score">100</span>
+              <span class="unit">نقطة</span>
+            </div>
+          </div>
+
+          <div class="progress-track">
+            <div
+              id="progress-fill"
+              class="progress-fill"
+              style="width: 0%"
+            ></div>
+          </div>
+
+          <div class="score-stats">
+            <span class="stat-pill done-pill" id="stat-done">تم: 0</span>
+            <span class="stat-pill missed-pill" id="stat-missed"
+              >معملتش: 0</span
+            >
+            <span class="stat-pill pending-pill" id="stat-pending"
+              >متبقي: 0</span
+            >
+          </div>
+
+          <div class="score-footer">
+            <span id="completed-count">إجمالي المهام: 0</span>
+            <button
+              id="complete-day-btn"
+              class="complete-day-btn"
+              type="button"
+            >
+              تم
+            </button>
+          </div>
+
+          <p id="validation-msg" class="validation-msg hidden"></p>
+        </section>
+
+        <!-- حاوية المجموعات -->
+        <section id="groups-container" class="groups-grid"></section>
+      </div>
+    </main>
+
+    <!-- طبقة الاحتفال عند الضغط على "تم" -->
+    <div id="celebration-overlay" class="celebration-overlay hidden">
+      <canvas id="confetti-canvas"></canvas>
+      <div class="celebration-card">
+        <div class="celebration-icon">🎉</div>
+        <h2>تم المهمة!</h2>
+        <p id="celebration-summary">عاش يا بطل، تم تسجيل إنجاز اليوم وحفظه.</p>
+        <button
+          id="close-celebration-btn"
+          class="celebration-btn"
+          type="button"
+        >
+          حسناً
+        </button>
+      </div>
+    </div>
+
+    <footer class="fajr-footer">
+      <div class="container">
+        <div class="footer-inner">
+          <!-- العمود الأول: هوية المشروع وهدفه -->
+          <div class="footer-brand">
+            <div class="section-heading-group">
+              <span class="vertical-accent"></span>
+              <span class="footer-logo">فَجر</span>
+            </div>
+            <p class="footer-desc">
+              تطبيق لمساعدتك على التوقف عن العادات الخاطئة وبناء الثبات اليومي
+              عبر العادات، الأذكار، وتدوين اليوميات.
+            </p>
+            <div class="footer-stats-mini">
+              <span class="footer-stat-chip"
+                >تدوينات اليوم: <strong id="footerEntriesCount">0</strong></span
+              >
+              <span class="footer-stat-chip"
+                >ورد اليوم: <strong id="footerRitualPercent">0%</strong></span
+              >
+            </div>
+          </div>
+
+          <!-- العمود الثاني: الصفحات الثلاث -->
+          <div class="footer-links-group">
+            <span class="footer-title">صفحات الموقع</span>
+            <a href="home.html" class="footer-link">الرئيسية</a>
+            <a href="#home" class="footer-link">العادات اليومية</a>
+            <a href="diary.html" class="footer-link">دفتر اليوميات</a>
+          </div>
+
+          <!-- العمود الثالث: التواصل -->
+          <div class="footer-links-group">
+            <span class="footer-title">تواصل معي</span>
+            <a
+              href="https://wa.me/message/PL7FFDCUSSBYO1"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="footer-link"
+            >
+              واتساب
+            </a>
+            <a
+              href="https://www.facebook.com/profile.php?id=61588978046322&mibextid=rS40aB7S9Ucbxw6v"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="footer-link"
+            >
+              فيسبوك
+            </a>
+          </div>
+        </div>
+
+        <!-- الشريط السفلي -->
+        <div class="footer-bottom">
+          <span class="footer-copy"
+            >فَجر — التوقف عن العادات الخاطئة
+            <span id="footerYear">2026</span></span
+          >
+          <div class="made-by-box">
+            <span class="made-by-prefix">Made by</span>
+            <span class="creator-name">Ali Ebead</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/js/storage.js"></script>
+    <script src="/js/habits.js"></script>
+    <script src="/js/footer.js"></script>
+  </body>
+</html>

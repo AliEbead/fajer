@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- main css  -->
+    <link rel="stylesheet" href="/css/main.css" />
+    <!-- global css -->
+    <link rel="stylesheet" href="/css/global.css" />
+    <!-- footer css -->
+    <link rel="stylesheet" href="/css/footer.css" />
+    <!-- all.min css  -->
+    <link rel="stylesheet" href="/css/all.min.css" />
+    <!-- normalize css  -->
+    <link rel="stylesheet" href="/css/normalize.css" />
+    <!-- fonts  -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- icon -->
+    <link rel="icon" href="/image/fag.png" />
+    <title>فَجر</title>
+  </head>
+  <body>
+    <!-- start header  -->
+    <header class="section" id="home">
+      <div class="container">
+        <h1 class="logo">فَجر</h1>
+        <div class="nav">
+          <ul>
+            <li><a href="#home" class="nav-link active">الرئيسية</a></li>
+            <li><a href="habits.html" class="nav-link">العادات اليومية</a></li>
+            <li><a href="diary.html" class="nav-link">دفتر اليوميات</a></li>
+          </ul>
+        </div>
+        <div class="image">
+          <button type="button" id="logoutBtn" class="logout-btn">
+            تسجيل الخروج
+          </button>
+        </div>
+      </div>
+    </header>
+    <!-- end header  -->
+
+    <!-- start loading page -->
+    <div class="loading section">
+      <div class="container">
+        <div class="text">
+          <h1>
+            ﴿ وَاسْتَعِينُوا بِالصَّبْرِ وَالصَّلَاةِ ۚ وَإِنَّهَا لَكَبِيرَةٌ
+            إِلَّا عَلَى الْخَاشِعِينَ ﴾
+          </h1>
+        </div>
+
+        <!-- زرار SOS الكبير غير العائم -->
+        <div class="sos-banner-wrap" dir="rtl">
+          <button
+            type="button"
+            class="sos-big-btn"
+            id="openSosBtn"
+            aria-label="وضع الطوارئ والتهدئة"
+          >
+            SOS
+          </button>
+        </div>
+
+        <!-- شاشة وضع الطوارئ والتهدئة (SOS Overlay) -->
+        <div class="sos-overlay" id="sosOverlay" hidden dir="rtl">
+          <div
+            class="sos-container"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="sosTitle"
+          >
+            <div class="sos-header">
+              <h2 id="sosTitle">خُد نفس.. اللحظة دي هتعدّي</h2>
+              <button type="button" class="sos-close-btn" id="closeSosBtn">
+                إغلاق
+              </button>
+            </div>
+
+            <div class="breathing-section">
+              <div class="breath-circle" id="breathCircle">
+                <span class="breath-instruction" id="breathInstruction"
+                  >استعد...</span
+                >
+                <strong class="breath-timer" id="breathTimer">60</strong>
+              </div>
+              <button
+                type="button"
+                class="btn-restart-breath"
+                id="restartBreathBtn"
+              >
+                إعادة التمرين
+              </button>
+            </div>
+
+            <div class="sos-reminder-box">
+              <div class="reminder-header">
+                <span>ليش بدأت الرحلة دي؟</span>
+                <button
+                  type="button"
+                  class="btn-edit-reason"
+                  id="editReasonBtn"
+                >
+                  تعديل
+                </button>
+              </div>
+              <p class="reminder-text" id="reasonDisplay">
+                أنت أقوى من رغبة عابرة مدتها دقايق. حافظ على ثباتك.
+              </p>
+              <div class="reason-edit-area" id="reasonEditArea" hidden>
+                <input
+                  type="text"
+                  id="reasonInput"
+                  class="reason-input"
+                  placeholder="اكتب سببك الشخصي للثبات..."
+                />
+                <button
+                  type="button"
+                  class="btn-save-reason"
+                  id="saveReasonBtn"
+                >
+                  حفظ
+                </button>
+              </div>
+            </div>
+
+            <div class="sos-steps">
+              <h3>خطوات سريعة دلوقتي:</h3>
+              <ul>
+                <li>قُم من مكانك فوراً وغيّر الغرفة أو اخرج للهواء.</li>
+                <li>اشرب كوباية مية ساقعة ببطء.</li>
+                <li>اتوضأ أو اغسل وشك بمية باردة.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="cards">
+          <section class="dashboard-grid">
+            <!-- 1. الكارت الأول (فوق يمين): الإنجازات والزلات -->
+            <div class="card stats-card">
+              <div class="card-header">
+                <h2>الإنجازات والزلات</h2>
+              </div>
+              <div class="stats-row">
+                <div class="stat-item victories">
+                  <span>إجمالي الانتصارات:</span>
+                  <strong id="victoriesCount">0</strong>
+                </div>
+                <div class="stat-item relapses">
+                  <span>إجمالي الزلات:</span>
+                  <strong id="relapsesCount">0</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2. الكارت الثاني (فوق يسار): عداد البداية -->
+            <div class="card counter-card">
+              <div class="card-header">
+                <h2>عداد البداية</h2>
+                <button type="button" class="btn-outline" id="openDateModalBtn">
+                  تعديل التاريخ
+                </button>
+              </div>
+              <p class="counter-value" id="counterDisplay">
+                صامد منذ: 0 يوم، 0 ساعة، 0 دقيقة
+              </p>
+            </div>
+
+            <!-- 3. الكارت الثالث (تحت يمين): تأمل اليوم -->
+            <div class="card reflection-card">
+              <div class="card-header">
+                <h2>تأمل اليوم</h2>
+                <button
+                  type="button"
+                  class="btn-outline accent"
+                  id="openReflectionModalBtn"
+                >
+                  إضافة تدوينة
+                </button>
+              </div>
+              <p class="reflection-text" id="reflectionDisplay">
+                ما الذي ساعدك على الثبات اليوم؟
+              </p>
+            </div>
+
+            <!-- 4. الكارت الرابع (تحت يسار): كيف كان يومك؟ -->
+            <div class="card checkin-card">
+              <div class="card-header">
+                <h2>كيف كان يومك؟</h2>
+              </div>
+              <div class="checkin-actions">
+                <button
+                  type="button"
+                  class="btn-action btn-victory"
+                  id="victoryBtn"
+                >
+                  يوم انتصار
+                </button>
+                <button
+                  type="button"
+                  class="btn-action btn-relapse"
+                  id="relapseBtn"
+                >
+                  تسجيل زلة
+                </button>
+              </div>
+              <p class="checkin-status" id="checkinStatus"></p>
+            </div>
+          </section>
+
+          <!-- نافذة تعديل تاريخ البداية -->
+          <div class="modal-overlay" id="dateModal" hidden>
+            <div
+              class="modal-box"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="dateModalTitle"
+            >
+              <h3 id="dateModalTitle">تحديد تاريخ ووقت البداية</h3>
+              <input
+                type="datetime-local"
+                id="startDateInput"
+                class="modal-input"
+              />
+              <div class="modal-actions">
+                <button type="button" class="btn-save" id="saveDateBtn">
+                  حفظ
+                </button>
+                <button type="button" class="btn-cancel" id="cancelDateBtn">
+                  إلغاء
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- نافذة إضافة تدوينة تأمل اليوم -->
+          <div class="modal-overlay" id="reflectionModal" hidden>
+            <div
+              class="modal-box"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="reflectionModalTitle"
+            >
+              <h3 id="reflectionModalTitle">ما الذي ساعدك على الثبات اليوم؟</h3>
+              <textarea
+                id="reflectionInput"
+                class="modal-textarea"
+                rows="4"
+                placeholder="اكتب خاطرة أو سبب ثباتك النهاردة..."
+              ></textarea>
+              <div class="modal-actions">
+                <button type="button" class="btn-save" id="saveReflectionBtn">
+                  حفظ التدوينة
+                </button>
+                <button
+                  type="button"
+                  class="btn-cancel"
+                  id="cancelReflectionBtn"
+                >
+                  إلغاء
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- النهايه -->
+        </div>
+      </div>
+    </div>
+    <!-- end loading page -->
+
+    <!-- start footer -->
+    <footer class="fajr-footer">
+      <div class="container">
+        <div class="footer-inner">
+          <!-- العمود الأول: هوية المشروع وهدفه -->
+          <div class="footer-brand">
+            <div class="section-heading-group">
+              <span class="vertical-accent"></span>
+              <span class="footer-logo">فَجر</span>
+            </div>
+            <p class="footer-desc">
+              تطبيق لمساعدتك على التوقف عن العادات الخاطئة وبناء الثبات اليومي
+              عبر العادات، الأذكار، وتدوين اليوميات.
+            </p>
+            <div class="footer-stats-mini">
+              <span class="footer-stat-chip"
+                >تدوينات اليوم: <strong id="footerEntriesCount">0</strong></span
+              >
+              <span class="footer-stat-chip"
+                >ورد اليوم: <strong id="footerRitualPercent">0%</strong></span
+              >
+            </div>
+          </div>
+
+          <!-- العمود الثاني: الصفحات الثلاث -->
+          <div class="footer-links-group">
+            <span class="footer-title">صفحات الموقع</span>
+            <a href="#home" class="footer-link">الرئيسية</a>
+            <a href="habits.html" class="footer-link">العادات اليومية</a>
+            <a href="diary.html" class="footer-link">دفتر اليوميات</a>
+          </div>
+
+          <!-- العمود الثالث: التواصل -->
+          <div class="footer-links-group">
+            <span class="footer-title">تواصل معي</span>
+            <a
+              href="https://wa.me/message/PL7FFDCUSSBYO1"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="footer-link"
+            >
+              واتساب
+            </a>
+            <a
+              href="https://www.facebook.com/profile.php?id=61588978046322&mibextid=rS40aB7S9Ucbxw6v"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="footer-link"
+            >
+              فيسبوك
+            </a>
+          </div>
+        </div>
+
+        <!-- الشريط السفلي -->
+        <div class="footer-bottom">
+          <span class="footer-copy"
+            >فَجر — التوقف عن العادات الخاطئة
+            <span id="footerYear">2026</span></span
+          >
+          <div class="made-by-box">
+            <span class="made-by-prefix">Made by</span>
+            <span class="creator-name">Ali Ebead</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <!-- end footer -->
+
+    <!-- script js  -->
+    <script src="/js/storage.js"></script>
+    <script src="/js/main.js"></script>
+    <script src="/js/footer.js"></script>
+  </body>
+</html>

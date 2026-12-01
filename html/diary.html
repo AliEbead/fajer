@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- diary css  -->
+    <link rel="stylesheet" href="/css/diary.css" />
+    <!-- main css  -->
+    <link rel="stylesheet" href="/css/main.css" />
+    <!-- global css -->
+    <link rel="stylesheet" href="/css/global.css" />
+    <!-- footer css -->
+    <link rel="stylesheet" href="/css/footer.css" />
+    <!-- all.min css  -->
+    <link rel="stylesheet" href="/css/all.min.css" />
+    <!-- normalize css  -->
+    <link rel="stylesheet" href="/css/normalize.css" />
+    <!-- fonts  -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- icon -->
+    <link rel="icon" href="/image/fag.png" />
+    <title>فَجر</title>
+  </head>
+  <body>
+    <header class="section" id="home">
+      <div class="container">
+        <h1 class="logo">فَجر</h1>
+        <div class="nav">
+          <ul>
+            <li><a href="home.html" class="nav-link">الرئيسية</a></li>
+            <li><a href="habits.html" class="nav-link">العادات اليومية</a></li>
+            <li><a href="#home" class="nav-link active">دفتر اليوميات</a></li>
+          </ul>
+        </div>
+      </div>
+    </header>
+    <!-- start daily -->
+    <div class="daily">
+      <div class="container">
+        <!-- كارت إنجاز اليوم / ملخص اليوم -->
+        <header class="fajr-card page-header">
+          <div class="header-top">
+            <div class="section-heading-group">
+              <span class="vertical-accent"></span>
+              <div>
+                <h1 class="page-title">دفتر اليوميات</h1>
+                <p class="today-date" id="todayDateDisplay">--</p>
+              </div>
+            </div>
+            <div class="status-pills-row">
+              <span class="pill-badge pill-success" id="autosaveBadge"
+                >محفوظ تلقائيًا</span
+              >
+              <span class="pill-badge pill-info">يتجدد 12:00 ص</span>
+            </div>
+          </div>
+
+          <div class="pulse-bar">
+            <div class="pulse-item">
+              <span class="pulse-label">تدوينات اليوم:</span>
+              <strong id="todayEntriesCount">0</strong>
+            </div>
+            <div class="pulse-item">
+              <span class="pulse-label">إنجاز الورد والامتنان:</span>
+              <strong id="dailyRitualProgress">0%</strong>
+            </div>
+            <div class="pulse-item">
+              <span class="pulse-label">أذكار الصباح و المساء</span>
+              <strong id="pulseMorningCount">0 / 20</strong>
+            </div>
+          </div>
+
+          <!-- تذكير بآخر تدوينة من الأمس -->
+          <div class="yesterday-note hidden" id="yesterdayCarryover">
+            <span class="yesterday-tag">آخر ما وقفت عنده أمس:</span>
+
+            <p id="yesterdayNoteText"></p>
+          </div>
+        </header>
+
+        <!-- قسم الأذكار والامتنان ووثيقة الالتزام -->
+        <section class="fajr-card rituals-section">
+          <div class="section-title-bar">
+            <div class="section-heading-group">
+              <span class="vertical-accent"></span>
+              <h2>الأذكار والامتنان والالتزام</h2>
+            </div>
+          </div>
+
+          <div class="rituals-grid">
+            <!-- أذكار الصباح (20 ذكر) -->
+            <div class="ritual-card" id="morningCard">
+              <div class="ritual-info">
+                <button
+                  type="button"
+                  class="ritual-open-btn"
+                  data-open-overlay="morningOverlay"
+                >
+                  أذكار الصباح
+                </button>
+                <span class="ritual-sub" id="morningSubCount">0 / 20</span>
+              </div>
+              <button
+                type="button"
+                class="done-badge-btn"
+                id="morningDoneBtn"
+                data-open-overlay="morningOverlay"
+              >
+                تم
+              </button>
+            </div>
+
+            <!-- أذكار المساء -->
+            <div class="ritual-card" id="eveningCard">
+              <div class="ritual-info">
+                <button
+                  type="button"
+                  class="ritual-open-btn"
+                  data-open-overlay="eveningOverlay"
+                >
+                  أذكار المساء
+                </button>
+                <span class="ritual-sub" id="eveningSubCount">0 / 6</span>
+              </div>
+              <button
+                type="button"
+                class="done-badge-btn"
+                id="eveningDoneBtn"
+                data-open-overlay="eveningOverlay"
+              >
+                تم
+              </button>
+            </div>
+
+            <!-- تمرين الامتنان -->
+            <div class="ritual-card">
+              <div class="ritual-info">
+                <button
+                  type="button"
+                  class="ritual-open-btn"
+                  data-open-overlay="gratitudeOverlay"
+                >
+                  تمرين الامتنان
+                </button>
+                <span class="ritual-sub" id="gratitudeSubCount"
+                  >سبحان الله وبحمده</span
+                >
+              </div>
+              <button
+                type="button"
+                class="action-pill-btn"
+                data-open-overlay="gratitudeOverlay"
+              >
+                فتح
+              </button>
+            </div>
+
+            <!-- وثيقة الالتزام -->
+            <div class="ritual-card">
+              <div class="ritual-info">
+                <button
+                  type="button"
+                  class="ritual-open-btn"
+                  data-open-overlay="commitmentOverlay"
+                >
+                  وثيقة الالتزام
+                </button>
+                <span class="ritual-sub" id="commitmentSubStatus"
+                  >عهد مستمر</span
+                >
+              </div>
+              <button
+                type="button"
+                class="action-pill-btn"
+                data-open-overlay="commitmentOverlay"
+              >
+                عرض
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- قسم كتابة اليوميات -->
+        <main class="diary-section">
+          <div class="fajr-card diary-input-card">
+            <div class="section-heading-group">
+              <span class="vertical-accent"></span>
+              <label for="diaryInput" class="section-label"
+                >اكتب تدوينة جديدة ليومك</label
+              >
+            </div>
+            <textarea
+              id="diaryInput"
+              rows="4"
+              placeholder="اكتب أفكارك، إنجازاتك، أو ما يدور في بالك الآن... (اضغط Ctrl + Enter للحفظ السريع)"
+            ></textarea>
+            <div class="input-actions">
+              <span class="shortcut-hint">اختصار سريع: Ctrl + Enter</span>
+              <button type="button" class="primary-btn" id="addDiaryBtn">
+                إضافة ليوميات النهاردة
+              </button>
+            </div>
+          </div>
+
+          <!-- كارت آخر تدوينة اليوم -->
+          <div class="fajr-card last-entry-preview hidden" id="lastEntryBox">
+            <div class="last-entry-header">
+              <span>آخر تدوينة اليوم</span>
+              <span id="lastEntryTime">--:--</span>
+            </div>
+            <p id="lastEntryContent"></p>
+          </div>
+
+          <!-- جروب تدوينات اليوم الحالي -->
+          <div class="fajr-card today-entries-wrapper">
+            <div class="section-header-row">
+              <div class="section-heading-group">
+                <span class="vertical-accent"></span>
+                <h2>تدوينات اليوم</h2>
+              </div>
+              <button
+                type="button"
+                class="secondary-btn"
+                data-open-overlay="archiveOverlay"
+              >
+                أرشيف اليوميات السابقة
+              </button>
+            </div>
+            <div id="todayEntriesList" class="entries-list"></div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <!-- ================= OVERLAYS ================= -->
+
+    <!-- 1. Overlay أذكار الصباح -->
+    <div class="overlay" id="morningOverlay" aria-hidden="true">
+      <div class="overlay-modal">
+        <div class="overlay-header">
+          <div>
+            <h3>أذكار الصباح</h3>
+            <span class="overlay-subtitle" id="morningProgressText"
+              >0 من 20</span
+            >
+          </div>
+          <div class="overlay-header-actions">
+            <button type="button" class="reset-icon-btn" id="resetMorningBtn">
+              إعادة ضبط
+            </button>
+            <button type="button" class="close-overlay-btn" data-close-overlay>
+              &times;
+            </button>
+          </div>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="morningProgressBar"></div>
+        </div>
+        <div class="overlay-body adhkar-list" id="morningAdhkarList"></div>
+      </div>
+    </div>
+
+    <!-- 2. Overlay أذكار المساء -->
+    <div class="overlay" id="eveningOverlay" aria-hidden="true">
+      <div class="overlay-modal">
+        <div class="overlay-header">
+          <div>
+            <h3>أذكار المساء</h3>
+            <span class="overlay-subtitle" id="eveningProgressText"
+              >0 من 6</span
+            >
+          </div>
+          <div class="overlay-header-actions">
+            <button type="button" class="reset-icon-btn" id="resetEveningBtn">
+              إعادة ضبط
+            </button>
+            <button type="button" class="close-overlay-btn" data-close-overlay>
+              &times;
+            </button>
+          </div>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="eveningProgressBar"></div>
+        </div>
+        <div class="overlay-body adhkar-list" id="eveningAdhkarList"></div>
+      </div>
+    </div>
+
+    <!-- 3. Overlay تمرين الامتنان -->
+    <div class="overlay" id="gratitudeOverlay" aria-hidden="true">
+      <div class="overlay-modal">
+        <div class="overlay-header">
+          <div>
+            <h3>تمرين الامتنان اليومي</h3>
+            <span class="overlay-subtitle">يتجدد تلقائيًا كل 24 ساعة</span>
+          </div>
+          <button type="button" class="close-overlay-btn" data-close-overlay>
+            &times;
+          </button>
+        </div>
+        <div class="overlay-body">
+          <div class="gratitude-fixed-item">
+            <span class="fixed-badge">ثابت</span>
+            <p>سبحان الله وبحمده</p>
+          </div>
+
+          <div class="gratitude-add-form">
+            <input
+              type="text"
+              id="gratitudeInput"
+              placeholder="اكتب نعمة أو شيئًا ممتنًا له اليوم..."
+            />
+            <button type="button" class="primary-btn" id="addGratitudeBtn">
+              إضافة
+            </button>
+          </div>
+
+          <ul class="gratitude-list" id="gratitudeList"></ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. Overlay وثيقة الالتزام -->
+    <div class="overlay" id="commitmentOverlay" aria-hidden="true">
+      <div class="overlay-modal">
+        <div class="overlay-header">
+          <div>
+            <h3>وثيقة الالتزام</h3>
+            <span class="overlay-subtitle" id="commitmentDateLabel"
+              >عهد مستمر محفوظ دائمًا</span
+            >
+          </div>
+          <button type="button" class="close-overlay-btn" data-close-overlay>
+            &times;
+          </button>
+        </div>
+        <div class="overlay-body">
+          <p class="commitment-guide">
+            اكتب وعدك وعهدك لنفسك بوضوح. تبقى هذه الوثيقة محفوظة بشكل دائم
+            لتذكيرك بالتزامك.
+          </p>
+          <textarea
+            id="commitmentTextarea"
+            rows="7"
+            placeholder="أعاهد نفسي أن ألتزم بـ..."
+          ></textarea>
+          <div class="overlay-footer-actions">
+            <button type="button" class="primary-btn" id="saveCommitmentBtn">
+              حفظ وتوقيع الوثيقة
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. Overlay أرشيف اليوميات -->
+    <div class="overlay" id="archiveOverlay" aria-hidden="true">
+      <div class="overlay-modal overlay-modal-lg">
+        <div class="overlay-header">
+          <div>
+            <h3>أرشيف اليوميات</h3>
+            <span class="overlay-subtitle">كل تدويناتك مجمّعة حسب اليوم</span>
+          </div>
+          <div class="overlay-header-actions">
+            <button type="button" class="secondary-btn" id="exportBackupBtn">
+              تصدير نسخة احتياطية
+            </button>
+            <button type="button" class="close-overlay-btn" data-close-overlay>
+              &times;
+            </button>
+          </div>
+        </div>
+        <div class="overlay-body">
+          <input
+            type="search"
+            id="archiveSearchInput"
+            class="search-input"
+            placeholder="ابحث في يومياتك السابقة أو بالتاريخ..."
+          />
+          <div id="archiveGroupsContainer" class="archive-groups"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- إشعار Toast -->
+    <div class="toast" id="toastNotification"></div>
+    <!-- start footer   -->
+    <footer class="fajr-footer">
+      <div class="container">
+        <div class="footer-inner">
+          <!-- العمود الأول: هوية المشروع وهدفه -->
+          <div class="footer-brand">
+            <div class="section-heading-group">
+              <span class="vertical-accent"></span>
+              <span class="footer-logo">فَجر</span>
+            </div>
+            <p class="footer-desc">
+              تطبيق لمساعدتك على التوقف عن العادات الخاطئة وبناء الثبات اليومي
+              عبر العادات، الأذكار، وتدوين اليوميات.
+            </p>
+            <div class="footer-stats-mini">
+              <span class="footer-stat-chip"
+                >تدوينات اليوم: <strong id="footerEntriesCount">0</strong></span
+              >
+              <span class="footer-stat-chip"
+                >ورد اليوم: <strong id="footerRitualPercent">0%</strong></span
+              >
+            </div>
+          </div>
+
+          <!-- العمود الثاني: الصفحات الثلاث -->
+          <div class="footer-links-group">
+            <span class="footer-title">صفحات الموقع</span>
+            <a href="home.html" class="footer-link">الرئيسية</a>
+            <a href="habits.html" class="footer-link">العادات اليومية</a>
+            <a href="#home" class="footer-link">دفتر اليوميات</a>
+          </div>
+
+          <!-- العمود الثالث: التواصل -->
+          <div class="footer-links-group">
+            <span class="footer-title">تواصل معي</span>
+            <a
+              href="https://wa.me/message/PL7FFDCUSSBYO1"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="footer-link"
+            >
+              واتساب
+            </a>
+            <a
+              href="https://www.facebook.com/profile.php?id=61588978046322&mibextid=rS40aB7S9Ucbxw6v"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="footer-link"
+            >
+              فيسبوك
+            </a>
+          </div>
+        </div>
+
+        <!-- الشريط السفلي -->
+        <div class="footer-bottom">
+          <span class="footer-copy"
+            >فَجر — التوقف عن العادات الخاطئة
+            <span id="footerYear">2026</span></span
+          >
+          <div class="made-by-box">
+            <span class="made-by-prefix">Made by</span>
+            <span class="creator-name">Ali Ebead</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- end footer   -->
+    <script src="/js/diary.js"></script>
+    <script src="/js/footer.js"></script>
+  </body>
+</html>
