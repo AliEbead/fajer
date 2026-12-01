@@ -1,0 +1,702 @@
+/* global rules */
+:root {
+  --main-back-color: #0b1120;
+  --main-card-color: #111c33;
+  --main-action-color: #38bdf8;
+  --main-achive-color: #34d399;
+  --main-danger-color: #fb7185;
+  --main-warn-color: #fbbf24;
+  --main-text-color: #f1f5f9;
+  --sec-text-color: #94a3b8;
+  --main-transition: 0.3s ease-out;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--main-back-color);
+  color: var(--main-text-color);
+  direction: rtl;
+  font-family: "Cairo", sans-serif;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+.hidden {
+  display: none !important;
+}
+
+
+
+/* start header  */
+header {
+  position: relative;
+  
+}
+header .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+header .container .logo {
+  font-size: 40px;
+  transition: var(--main-transition);
+  font-family: 'Tajawal', sans-serif;
+}
+header .container .logo:hover {
+  color: var(--sec-text-color);
+  text-shadow: 0 0 12px rgba(4, 28, 59, 0.8);
+}
+header .nav ul {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+header .nav li a {
+  position: relative;
+  padding: 0 10px;
+  color: var(--main-text-color);
+  transition: var(--main-transition);
+  font-family: "Cairo", sans-serif;
+  overflow: hidden;
+}
+
+header .nav li a::after {
+  content: "";
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  transition: var(--main-transition);
+  background-color: var(--main-action-color);
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.8);
+  transition: var(--main-transition);
+}
+
+header .nav li .active,
+header .nav li a:hover {
+  color: var(--main-action-color);
+  text-shadow: 0 0 12px rgba(56, 189, 248, 0.8);
+}
+header .nav li .active::after,
+header .nav li a:hover::after {
+  width: 80%;
+}
+.logout-btn {
+  background-color: transparent;
+  color: var(--sec-text-color);
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  border-radius: 10px;
+  padding: 8px 14px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--main-transition);
+}
+
+
+
+
+@media (max-width: 767px) {
+  header .container {
+    padding-top: 10px;
+    background-color: var(--main-card-color);
+    box-shadow: 0 0 9px rgba(56, 189, 248, 0.6);
+    padding: 0 50px;
+  }
+  
+  header .container .logo{
+    font-size: 30px;
+     margin: 40px auto;
+  }
+  
+  header .nav {
+    position: fixed;
+    text-align: center;
+    justify-content: center;
+    bottom: 0px;
+    left: 0;
+    z-index: 3;
+    background-color: var(--main-card-color);
+    width: 100%;
+    height: 50px;
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.3);
+  }
+  header .nav li {
+    padding-top: 10px;
+  }
+}
+/* end header  */
+
+/* Main Page */
+.habits-page {
+  padding-block: 50px 70px;
+}
+
+/* Locked Banner */
+.locked-banner {
+  background: linear-gradient(135deg, rgba(52, 211, 153, 0.16), rgba(56, 189, 248, 0.12));
+  border: 1px solid rgba(52, 211, 153, 0.45);
+  border-radius: 14px;
+  padding: 16px 20px;
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.locked-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.locked-badge {
+  background-color: var(--main-achive-color);
+  color: var(--main-back-color);
+  font-weight: 800;
+  font-size: 13px;
+  padding: 4px 12px;
+  border-radius: 99px;
+}
+
+.locked-info p {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--main-text-color);
+}
+
+.final-score-pill {
+  background-color: var(--main-back-color);
+  color: var(--main-achive-color);
+  font-family: "Tajawal", sans-serif;
+  font-weight: 800;
+  font-size: 16px;
+  padding: 6px 14px;
+  border-radius: 10px;
+}
+
+/* Score Board */
+.score-board {
+  background-color: var(--main-card-color);
+  border: 1px solid rgba(56, 189, 248, 0.15);
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 28px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+
+}
+
+.score-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.score-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.score-title h1 {
+  font-family: "Tajawal", sans-serif;
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--main-text-color);
+}
+
+.date-badge {
+  background-color: rgba(56, 189, 248, 0.12);
+  color: var(--main-action-color);
+  padding: 4px 12px;
+  border-radius: 99px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.score-numbers {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-family: "Tajawal", sans-serif;
+}
+
+#current-score {
+  font-size: 36px;
+  font-weight: 800;
+  color: var(--main-achive-color);
+  transition: var(--main-transition);
+}
+
+.score-numbers .divider,
+#total-score {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--sec-text-color);
+}
+
+.score-numbers .unit {
+  font-size: 15px;
+  color: var(--sec-text-color);
+  margin-right: 2px;
+}
+
+
+.progress-track {
+  width: 100%;
+  height: 10px;
+  background-color: var(--main-back-color);
+  border-radius: 99px;
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--main-action-color), var(--main-achive-color));
+  border-radius: 99px;
+  transition: width 0.4s ease-out;
+}
+
+.score-stats {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.stat-pill {
+  font-size: 13px;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 8px;
+}
+
+.done-pill {
+  background-color: rgba(52, 211, 153, 0.14);
+  color: var(--main-achive-color);
+}
+
+.missed-pill {
+  background-color: rgba(251, 113, 133, 0.14);
+  color: var(--main-danger-color);
+}
+
+.pending-pill {
+  background-color: rgba(251, 191, 36, 0.14);
+  color: var(--main-warn-color);
+}
+
+.score-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 14px;
+  color: var(--sec-text-color);
+}
+
+.complete-day-btn {
+  background-color: var(--main-achive-color);
+  color: var(--main-back-color);
+  border: none;
+
+  border-radius: 10px;
+  padding: 10px 28px;
+  font-family: "Cairo", sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: var(--main-transition);
+}
+
+.complete-day-btn:hover:not(:disabled) {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.complete-day-btn:disabled {
+  background-color: rgba(52, 211, 153, 0.25);
+  color: var(--main-achive-color);
+  cursor: not-allowed;
+}
+
+.validation-msg {
+  margin-top: 12px;
+  background-color: rgba(251, 191, 36, 0.14);
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  color: var(--main-warn-color);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 10px 14px;
+  border-radius: 10px;
+}
+
+/* Groups Layout */
+.groups-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.habit-group {
+  background-color: var(--main-card-color);
+  border-radius: 16px;
+  padding: 22px;
+  border: 1px solid rgba(148, 163, 184, 0.1);
+}
+
+.group-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.group-title {
+  font-family: "Tajawal", sans-serif;
+  font-size: 21px;
+  font-weight: 800;
+  color: var(--main-action-color);
+  display: flex;
+
+  align-items: center;
+  gap: 10px;
+}
+
+.group-title::before {
+  content: "";
+  width: 4px;
+  height: 22px;
+  background-color: var(--main-action-color);
+  border-radius: 4px;
+}
+
+.group-points {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--sec-text-color);
+  background-color: var(--main-back-color);
+  padding: 4px 12px;
+  border-radius: 8px;
+}
+
+.group-points.completed {
+  color: var(--main-achive-color);
+  background-color: rgba(52, 211, 153, 0.12);
+}
+
+/* Habits List */
+.habits-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.habit-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  background-color: var(--main-back-color);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  border-radius: 12px;
+  padding: 14px 16px;
+  transition: var(--main-transition);
+}
+
+.habit-item.done {
+  border-color: rgba(52, 211, 153, 0.45);
+  background-color: rgba(52, 211, 153, 0.06);
+}
+
+.habit-item.missed {
+  border-color: rgba(251, 113, 133, 0.45);
+  background-color: rgba(251, 113, 133, 0.06);
+}
+
+.habit-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+
+}
+
+.habit-text {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--main-text-color);
+  transition: var(--main-transition);
+}
+
+.habit-item.done .habit-text {
+  color: var(--sec-text-color);
+  text-decoration: line-through;
+}
+
+.habit-item.missed .habit-text {
+  color: #fecdd3;
+}
+
+.custom-tag {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--main-action-color);
+  background-color: rgba(56, 189, 248, 0.12);
+  padding: 2px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+/* Action Buttons inside Habit Item (تم / معملتش) */
+.habit-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.status-btn {
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  background-color: var(--main-card-color);
+  color: var(--sec-text-color);
+  font-family: "Cairo", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 11px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: var(--main-transition);
+  white-space: nowrap;
+}
+
+.status-btn:hover:not(:disabled) {
+  color: var(--main-text-color);
+  border-color: var(--main-action-color);
+}
+
+.status-btn.active-done {
+  background-color: var(--main-achive-color);
+  border-color: var(--main-achive-color);
+  color: var(--main-back-color);
+}
+
+
+.status-btn.active-missed {
+  background-color: var(--main-danger-color);
+  border-color: var(--main-danger-color);
+  color: #fff;
+}
+
+.status-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.habit-points {
+  background-color: rgba(56, 189, 248, 0.12);
+  color: var(--main-action-color);
+  font-weight: 800;
+  font-size: 13px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  min-width: 64px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.habit-item.done .habit-points {
+  background-color: rgba(52, 211, 153, 0.15);
+  color: var(--main-achive-color);
+}
+
+.habit-item.missed .habit-points {
+  background-color: rgba(251, 113, 133, 0.15);
+  color: var(--main-danger-color);
+}
+
+/* Add Habit Form & Button per Group */
+.add-habit-box {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px dashed rgba(148, 163, 184, 0.15);
+}
+
+.open-add-btn {
+  background-color: transparent;
+  border: 1px dashed rgba(56, 189, 248, 0.45);
+  color: var(--main-action-color);
+  font-family: "Cairo", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: var(--main-transition);
+}
+
+.open-add-btn:hover:not(:disabled) {
+  background-color: rgba(56, 189, 248, 0.08);
+}
+
+.open-add-btn:disabled {
+
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.add-habit-form {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.add-habit-input {
+  flex: 1;
+  min-width: 220px;
+  background-color: var(--main-back-color);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  color: var(--main-text-color);
+  font-family: "Cairo", sans-serif;
+  font-size: 14px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  outline: none;
+}
+
+.add-habit-points {
+  width: 95px;
+  background-color: var(--main-back-color);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  color: var(--main-text-color);
+  font-family: "Cairo", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 9px 10px;
+  border-radius: 8px;
+  outline: none;
+}
+
+.save-habit-btn {
+  background-color: var(--main-action-color);
+  color: var(--main-back-color);
+  border: none;
+  font-family: "Cairo", sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  padding: 9px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.cancel-habit-btn {
+  background-color: transparent;
+  color: var(--sec-text-color);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  font-family: "Cairo", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 9px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* Celebration Overlay */
+.celebration-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(11, 17, 32, 0.85);
+  backdrop-filter: blur(5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+  padding: 16px;
+}
+
+#confetti-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.celebration-card {
+  position: relative;
+  z-index: 2;
+  background-color: var(--main-card-color);
+  border: 1px solid rgba(52, 211, 153, 0.45);
+  border-radius: 20px;
+  padding: 32px 24px;
+  max-width: 420px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+.celebration-icon {
+  font-size: 48px;
+  margin-bottom: 10px;
+}
+
+.celebration-card h2 {
+  font-family: "Tajawal", sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--main-achive-color);
+  margin-bottom: 8px;
+}
+
+.celebration-card p {
+  font-size: 15px;
+  color: var(--main-text-color);
+  margin-bottom: 22px;
+}
+
+.celebration-btn {
+  background-color: var(--main-achive-color);
+  color: var(--main-back-color);
+  border: none;
+  border-radius: 10px;
+  padding: 10px 28px;
+  font-family: "Cairo", sans-serif;
+
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+@media (max-width: 700px) {
+  .habit-item {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .habit-actions {
+    justify-content: flex-end;
+    flex-wrap: wrap;
+  }
+}
+

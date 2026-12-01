@@ -1,0 +1,782 @@
+:root {
+  --main-back-color: #0b1120;
+  --main-card-color: #111c33;
+
+  --main-action-color: #38bdf8;
+  --main-achive-color: #34d399;
+  --main-text-color: #f1f5f9;
+  --sec-text-color: #94a3b8;
+  --danger-color: #f43f5e;
+  --main-transition: 0.3s ease-out;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--main-back-color);
+  color: var(--main-text-color);
+  direction: rtl;
+  font-family: "Cairo", "Tajawal", sans-serif;
+  overflow-x: hidden;
+  min-height: 100vh;
+  padding-bottom: 60px;
+}
+
+body.overlay-open {
+  overflow: hidden;
+  touch-action: none;
+}
+
+.hidden {
+  display: none !important;
+}
+
+@media (max-width: 767px) {
+  .daily .container {
+    margin: 70px auto 0;
+  }
+  header .container .logo {
+    margin: 50px auto;
+  }
+}
+
+/* الحاوية الرئيسية */
+.daily .container {
+  max-width: 1120px;
+  margin: 50px auto 0;
+  padding: 0 20px;
+}
+
+.fajr-card {
+  background-color: var(--main-card-color);
+  border: 1px solid rgba(56, 189, 248, 0.15);
+  border-radius: 16px;
+  padding: 20px 24px;
+  margin-bottom: 20px;
+  transition: var(--main-transition);
+}
+
+/* عناوين الأقسام مع الخط العمودي */
+.section-heading-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.vertical-accent {
+  width: 4px;
+  height: 24px;
+  border-radius: 999px;
+  background-color: var(--main-action-color);
+  flex-shrink: 0;
+}
+
+.page-title {
+  font-size: 1.55rem;
+  font-weight: 800;
+}
+
+.today-date {
+  font-size: 0.85rem;
+  color: var(--sec-text-color);
+}
+
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.status-pills-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pill-badge {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 8px;
+}
+
+.pill-success {
+  background-color: var(--main-back-color);
+  color: var(--main-achive-color);
+  border: 1px solid var(--main-achive-color);
+}
+
+.pill-info {
+  background-color: var(--main-back-color);
+  color: var(--main-action-color);
+  border: 1px solid var(--main-action-color);
+}
+
+/* شريط الملخص */
+.pulse-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(56, 189, 248, 0.15);
+}
+
+.pulse-item {
+  background-color: var(--main-back-color);
+  border: 1px solid rgba(56, 189, 248, 0.15);
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pulse-label {
+  color: var(--sec-text-color);
+}
+
+.yesterday-note {
+  margin-top: 14px;
+  padding: 10px 14px;
+  background-color: var(--main-back-color);
+  border-right: 3px solid var(--main-action-color);
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+
+.yesterday-tag {
+  color: var(--main-action-color);
+  font-weight: 700;
+  display: block;
+  margin-bottom: 2px;
+}
+
+/* شبكة الأذكار والامتنان والالتزام */
+.section-title-bar {
+  margin-bottom: 16px;
+}
+
+.section-title-bar h2,
+.section-header-row h2 {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.rituals-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+  gap: 12px;
+}
+
+.ritual-card {
+  background-color: var(--main-back-color);
+  border: 1px solid rgba(56, 189, 248, 0.15);
+  border-radius: 12px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  transition: var(--main-transition);
+}
+
+.ritual-card:hover,
+.ritual-card.smart-highlight {
+  border-color: var(--main-action-color);
+}
+
+.ritual-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+}
+
+.ritual-open-btn {
+  background: none;
+  border: none;
+  color: var(--main-text-color);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: right;
+  transition: var(--main-transition);
+}
+
+.ritual-open-btn:hover {
+  color: var(--main-action-color);
+}
+
+.ritual-sub {
+  font-size: 0.78rem;
+  color: var(--sec-text-color);
+}
+
+/* زرار "تم" الخارجي */
+.done-badge-btn {
+  padding: 5px 14px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  background-color: var(--main-card-color);
+  color: var(--sec-text-color);
+  border: 1px solid var(--sec-text-color);
+  transition: var(--main-transition);
+}
+
+.done-badge-btn.completed {
+  background-color: var(--main-achive-color);
+  color: var(--main-back-color);
+  border-color: var(--main-achive-color);
+}
+
+.action-pill-btn {
+  padding: 5px 14px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  background-color: var(--main-card-color);
+  color: var(--main-action-color);
+  border: 1px solid var(--main-action-color);
+  transition: var(--main-transition);
+}
+
+.action-pill-btn:hover {
+  background-color: var(--main-action-color);
+  color: var(--main-back-color);
+}
+
+/* إدخال اليوميات */
+.section-label {
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.diary-input-card .section-heading-group {
+  margin-bottom: 12px;
+}
+
+textarea,
+input[type="text"],
+input[type="search"] {
+  width: 100%;
+  background-color: var(--main-back-color);
+  border: 1px solid var(--main-achive-color);
+  border-radius: 10px;
+  color: var(--main-text-color);
+  font-family: inherit;
+  font-size: 0.95rem;
+  padding: 12px 14px;
+  resize: vertical;
+  transition: var(--main-transition);
+}
+
+textarea:focus,
+input:focus {
+  outline: none;
+  border-color: var(--main-action-color);
+}
+
+.input-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.shortcut-hint {
+  font-size: 0.82rem;
+  color: var(--sec-text-color);
+}
+
+.primary-btn {
+  background-color: var(--main-action-color);
+  color: var(--main-back-color);
+  border: none;
+  border-radius: 10px;
+  padding: 9px 18px;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+
+  transition: var(--main-transition);
+}
+
+.primary-btn:hover {
+  color: var(--main-action-color);
+  background-color: var(--main-back-color);
+  box-shadow: 0 0 9px rgba(12, 50, 66, 1);
+}
+
+.secondary-btn {
+  background-color: var(--main-back-color);
+  color: var(--main-text-color);
+  border: 1px solid var(--main-action-color);
+  border-radius: 10px;
+  padding: 8px 16px;
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--main-transition);
+}
+
+.secondary-btn:hover {
+  border-color: var(--main-achive-color);
+}
+
+/* آخر تدوينة */
+.last-entry-preview {
+  border-right: 4px solid var(--main-achive-color);
+}
+
+.last-entry-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  color: var(--main-achive-color);
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+/* قائمة تدوينات اليوم */
+.section-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.entries-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.entry-item {
+  background-color: var(--main-back-color);
+  border: 1px solid var(--sec-text-color);
+  border-radius: 10px;
+  padding: 12px 16px;
+  display: flex;
+
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.entry-text {
+  white-space: pre-wrap;
+  font-size: 0.95rem;
+}
+
+.entry-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.entry-time {
+  font-size: 0.78rem;
+  color: var(--sec-text-color);
+}
+
+.delete-btn {
+  background: none;
+  border: none;
+  color: var(--sec-text-color);
+  cursor: pointer;
+  font-size: 1.1rem;
+  padding: 2px 6px;
+  border-radius: 6px;
+  transition: var(--main-transition);
+}
+
+.delete-btn:hover {
+  color: var(--main-action-color);
+}
+
+.empty-state {
+  text-align: center;
+  color: var(--sec-text-color);
+  padding: 22px 12px;
+  font-size: 0.92rem;
+}
+
+/* ================= OVERLAYS ================= */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background-color: var(--main-back-color);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 1000;
+  overscroll-behavior: contain;
+}
+
+.overlay.active {
+  display: flex;
+}
+
+.overlay-modal {
+  background-color: var(--main-card-color);
+  border: 1px solid var(--sec-text-color);
+  border-radius: 16px;
+  width: 100%;
+  max-width: 620px;
+  max-height: 86vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: var(--main-transition);
+}
+
+.overlay-modal-lg {
+  max-width: 760px;
+}
+
+.overlay-header {
+  padding: 16px 20px;
+  background-color: var(--main-back-color);
+  border-bottom: 1px solid var(--sec-text-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.overlay-header h3 {
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.overlay-subtitle {
+  font-size: 0.8rem;
+  color: var(--sec-text-color);
+}
+
+.overlay-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.close-overlay-btn,
+.reset-icon-btn {
+  background-color: var(--main-card-color);
+  border: 1px solid var(--sec-text-color);
+  color: var(--main-text-color);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: var(--main-transition);
+}
+
+.close-overlay-btn {
+  width: 34px;
+  height: 34px;
+  font-size: 1.3rem;
+  display: grid;
+  place-items: center;
+}
+
+.reset-icon-btn {
+  color: var(--sec-text-color);
+  padding: 6px 10px;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.close-overlay-btn:hover,
+.reset-icon-btn:hover {
+  color: var(--main-action-color);
+  border-color: var(--main-action-color);
+}
+
+/* شريط التقدم داخل الأذكار */
+.progress-track {
+  width: 100%;
+  height: 8px;
+  background-color: var(--main-back-color);
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background-color: var(--main-achive-color);
+  transition: width var(--main-transition);
+}
+
+/* عزل التمرير داخل محتوى الـ Overlay فقط */
+.overlay-body {
+  padding: 18px 20px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dhikr-item {
+  background-color: var(--main-back-color);
+  border: 1px solid var(--sec-text-color);
+  border-radius: 12px;
+  padding: 14px 16px;
+  cursor: pointer;
+  user-select: none;
+  transition: var(--main-transition);
+}
+
+.dhikr-item:hover {
+  border-color: var(--main-action-color);
+}
+
+.dhikr-item.done {
+  border-color: var(--main-achive-color);
+}
+
+.dhikr-num {
+  font-size: 0.76rem;
+
+  color: var(--main-action-color);
+  font-weight: 700;
+  margin-bottom: 4px;
+  display: block;
+}
+
+
+
+.dhikr-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.82rem;
+}
+
+.dhikr-counter-pill {
+  background-color: var(--main-card-color);
+  border: 1px solid var(--sec-text-color);
+  padding: 3px 12px;
+  border-radius: 8px;
+  font-weight: 700;
+  color: var(--main-action-color);
+}
+
+.dhikr-item.done .dhikr-counter-pill {
+  background-color: var(--main-achive-color);
+  color: var(--main-back-color);
+  border-color: var(--main-achive-color);
+}
+
+
+
+
+
+.dhikr-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: rgba(15, 23, 42, 0.45);
+}
+
+
+
+
+.dhikr-text {
+  font-size: 0.98rem;
+  margin-bottom: 10px;
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+  line-height: 1.8;
+  word-wrap: break-word;
+}
+
+.dhikr-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  direction: ltr;
+}
+
+.dhikr-counter {
+  min-width: 58px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.dhikr-inc-btn {
+  padding: 6px 14px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+  white-space: nowrap;
+  background-color:var(--main-achive-color);
+}
+
+
+
+
+
+
+/* تمرين الامتنان */
+.gratitude-fixed-item {
+  background-color: var(--main-back-color);
+  border: 1px solid var(--main-achive-color);
+  border-radius: 10px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+}
+
+.fixed-badge {
+  background-color: var(--main-achive-color);
+  color: var(--main-back-color);
+  font-size: 0.75rem;
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+.gratitude-add-form {
+  display: flex;
+  gap: 8px;
+}
+
+.gratitude-list {
+  list-style: none;
+
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.gratitude-list li {
+  background-color: var(--main-back-color);
+  border: 1px solid var(--sec-text-color);
+  border-radius: 10px;
+  padding: 10px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+/* وثيقة الالتزام */
+.commitment-guide {
+  font-size: 0.88rem;
+  color: var(--sec-text-color);
+}
+
+.overlay-footer-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 6px;
+}
+
+/* الأرشيف */
+.archive-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.archive-day-group {
+  background-color: var(--main-back-color);
+  border: 1px solid var(--sec-text-color);
+  border-radius: 12px;
+  padding: 14px;
+}
+
+.archive-day-title {
+  color: var(--main-action-color);
+  font-weight: 700;
+  font-size: 0.92rem;
+  margin-bottom: 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--sec-text-color);
+}
+
+.archive-day-entries {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.archive-entry-row {
+  display: flex;
+  justify-content: space-between;
+
+  gap: 10px;
+  font-size: 0.9rem;
+  padding: 7px 10px;
+  background-color: var(--main-card-color);
+  border-radius: 8px;
+}
+
+/* إشعار Toast */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background-color: var(--main-achive-color);
+  color: var(--main-back-color);
+  font-weight: 800;
+  font-size: 0.88rem;
+  padding: 10px 22px;
+  border-radius: 10px;
+  opacity: 0;
+  pointer-events: none;
+  transition: var(--main-transition);
+  z-index: 2000;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+
+.entry-delete-btn{
+  
+  padding: 3px 5px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+  white-space: nowrap;
+  margin-bottom: 5px;
+  background-color:var(--main-achive-color);
+}
