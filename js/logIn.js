@@ -1,4 +1,4 @@
-const HOME_PAGE_URL = "html/home.html";
+const HOME_PAGE_URL = "./html/home.html";
 
 function redirectIfLoggedIn() {
   if (typeof getCurrentUser === "function" && getCurrentUser()) {
